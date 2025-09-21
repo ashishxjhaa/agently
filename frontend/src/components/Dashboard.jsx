@@ -37,7 +37,7 @@ function Dashboard() {
 
             if (!agentLists[id]) {
                 try {
-                    const res = await axios.get(`http://localhost:4000/distributed-list/${id}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }});
+                    const res = await axios.get(`https://agently-nfl2.onrender.com/distributed-list/${id}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }});
                     setAgentLists((prev) => ({ ...prev, [id]: res.data }));
                 } catch (e) {
                     toast.error(e.response?.data?.error || "Failed to load lists");
@@ -49,7 +49,7 @@ function Dashboard() {
 
     const fetchAgents = async () => {
         try {
-            const res = await axios.get("http://localhost:4000/allagents", { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }});
+            const res = await axios.get("https://agently-nfl2.onrender.com/allagents", { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }});
             setAgents(res.data);
         } catch (e) {
             toast.error(e.response?.data?.error || "Failed to load agents");
@@ -87,14 +87,14 @@ function Dashboard() {
                     updateData.password = form.password;
                 }
 
-                await axios.put(`http://localhost:4000/agent/${editingId}`, updateData, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } });
+                await axios.put(`https://agently-nfl2.onrender.com/agent/${editingId}`, updateData, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } });
                 toast.success("Agent updated!");
             } else {
                 if (!form.password) {
                     toast.error("Password is required");
                     return;
                 }
-                await axios.post("http://localhost:4000/createagent", form, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }});
+                await axios.post("https://agently-nfl2.onrender.com/createagent", form, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }});
                 toast.success("Agent Created!");
             }
             setShowCard(false);
@@ -120,7 +120,7 @@ function Dashboard() {
 
     const handleDelete = async (id) => {
         try {
-            await axios.delete(`http://localhost:4000/agent/${id}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }, });
+            await axios.delete(`https://agently-nfl2.onrender.com/agent/${id}`, { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }, });
             toast.success("Agent deleted!");
             fetchAgents();
         } catch (e) {
@@ -146,7 +146,7 @@ function Dashboard() {
         formData.append("file", selectedFile);
 
         try {
-            await axios.post("http://localhost:4000/upload",
+            await axios.post("https://agently-nfl2.onrender.com/upload",
                 formData,
                 { headers: { Authorization: `Bearer ${localStorage.getItem("token")}`, "Content-Type": "multipart/form-data" } }
             );
@@ -156,7 +156,7 @@ function Dashboard() {
             setSelectedFile(null);
 
             openAgents.forEach((id) => {
-                axios.get(`http://localhost:4000/distributed-list/${id}`, {headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }})
+                axios.get(`https://agently-nfl2.onrender.com/distributed-list/${id}`, {headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }})
                     .then((res) => { setAgentLists((prev) => ({ ...prev, [id]: res.data }));
                 });
             });

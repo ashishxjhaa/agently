@@ -28,7 +28,7 @@ function LoginPage() {
 
         try {
             setLoading(true);
-            const res = await axios.post("http://localhost:4000/login", formData);
+            const res = await axios.post("https://agently-nfl2.onrender.com/login", formData);
             localStorage.setItem("token", res.data.token);
             localStorage.setItem("fullName", res.data.fullName);
             navigate('/dashboard');

@@ -30,7 +30,7 @@ function CreateAccount() {
 
       try {
          setLoading(true);
-         await axios.post("http://localhost:4000/createadmin", formData);
+         await axios.post("https://agently-nfl2.onrender.com/createadmin", formData);
          navigate('/');
       } catch (err) {
          toast.error("Signup failed. Try again.");
